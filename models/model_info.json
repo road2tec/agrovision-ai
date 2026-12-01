@@ -1,0 +1,40 @@
+{
+  "version": "agrovision-yolov8n-cornweed-v1",
+  "architecture": "YOLOv8n (COCO-pretrained, fine-tuned on CornWeed). NOT YOLOv8-MLD.",
+  "classes": [
+    "corn",
+    "weed"
+  ],
+  "imgsz": 640,
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "uncertain_below": 0.4,
+  "cpu_latency_ms": 82.2,
+  "evaluation": {
+    "split": "test",
+    "images": 85,
+    "precision": 0.8204,
+    "recall": 0.7947,
+    "f1": 0.8073,
+    "map50": 0.7923,
+    "map50_95": 0.4484,
+    "ap50_corn": 0.9417,
+    "ap50_weed": 0.643
+  },
+  "validation": {
+    "images": 108,
+    "precision": 0.8351,
+    "recall": 0.8045,
+    "map50": 0.8355,
+    "map50_95": 0.471
+  },
+  "training": {
+    "epochs": 30,
+    "imgsz": 640,
+    "optimizer": "SGD",
+    "pretrained": "yolov8n.pt (COCO)",
+    "hardware": "AMD Ryzen 5 5625U CPU, no GPU",
+    "dataset": "CornWeed (Zenodo 7961764, CC-BY-4.0), 974 train images"
+  },
+  "notes": "Research-paper numbers are not achieved here. Weed AP is much lower than corn AP (tiny, dense weeds). Test set is only 85 images."
+}

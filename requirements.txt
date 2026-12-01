@@ -1,0 +1,26 @@
+# Python 3.10 (tested 3.10.10). PyTorch CPU wheels: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# (setup.bat / setup.sh do this; for an NVIDIA GPU install a CUDA build of torch/torchvision first.)
+torch==2.14.1
+torchvision==0.29.2
+ultralytics==8.4.224
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+pillow==12.3.0
+PyYAML==6.0.4
+scipy==1.15.3
+matplotlib==3.10.9
+albumentations==2.0.8
+torch-pruning==1.6.1
+onnx==1.23.2
+onnxruntime==1.23.2
+# backend
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+websockets==16.1.1
+pymongo==4.18.3
+reportlab==5.1.0
+imageio-ffmpeg==0.8.2
+# tests
+pytest==9.2.0
+httpx==0.29.0

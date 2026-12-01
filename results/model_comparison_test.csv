@@ -1,0 +1,2 @@
+model,split,imgsz,precision,recall,f1,map50,map50_95,ap50_corn,ap50_weed,params,gflops,size_mb,cpu_latency_ms
+models/best.pt,test,640,0.8204,0.7947,0.8073,0.7923,0.4484,0.9417,0.643,3138246,8.75,6.49,82.2

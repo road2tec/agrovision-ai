@@ -1,0 +1,4 @@
+/* React application shell; original visual system is preserved from the source project. */
+html { scroll-behavior: smooth; }
+#root { min-height: 100vh; }
+.react-app { min-height: 100vh; }

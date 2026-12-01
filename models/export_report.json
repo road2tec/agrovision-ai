@@ -1,0 +1,12 @@
+{
+  "weights": "models/best.pt",
+  "imgsz": 640,
+  "format": "onnx",
+  "status": "ok",
+  "onnx": "models\\best.onnx",
+  "size_mb": 12.75,
+  "images_compared": 25,
+  "detections_pytorch": 1702,
+  "detections_onnx": 1854,
+  "mean_best_iou_pt_vs_onnx": 0.8514
+}

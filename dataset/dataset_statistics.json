@@ -1,0 +1,58 @@
+{
+  "source": "CornWeed Dataset, Zenodo 10.5281/zenodo.7961764 (CC-BY-4.0)",
+  "images": {
+    "test": 85,
+    "val": 108,
+    "train": 974
+  },
+  "images_total": 1167,
+  "boxes_per_class": {
+    "test": {
+      "weed": 7391,
+      "corn": 528
+    },
+    "val": {
+      "weed": 7496,
+      "corn": 698
+    },
+    "train": {
+      "weed": 68825,
+      "corn": 6594
+    }
+  },
+  "boxes_total": {
+    "corn": 7820,
+    "weed": 83712
+  },
+  "negative_images_no_objects": {},
+  "validation_counters": {
+    "labels_dropped_other_class": 0,
+    "removed_near_duplicate": 2
+  },
+  "streams_present_per_split": {
+    "test": [
+      "Langsenkamp_210722_bonirob",
+      "Langsenkamp_210727",
+      "Langsenkamp_210727_bonirob"
+    ],
+    "val": [
+      "Langsenkamp_210722_bonirob",
+      "Langsenkamp_210727",
+      "Langsenkamp_210727_bonirob"
+    ],
+    "train": [
+      "Langsenkamp_210722_bonirob",
+      "Langsenkamp_210727",
+      "Langsenkamp_210727_bonirob"
+    ]
+  },
+  "params": {
+    "block": 60,
+    "gap": 4,
+    "thin": 3,
+    "hash_thr": 4,
+    "seed": 0
+  },
+  "source_images_labelled": 3574,
+  "note": "Split by contiguous temporal blocks within each recording stream (neighbouring frames never cross splits). Originally 0=Weeds,1=Maize; remapped to 0=corn,1=weed. Third 'crop-row' labels (if any) dropped."
+}

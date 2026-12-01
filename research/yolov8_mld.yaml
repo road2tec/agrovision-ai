@@ -1,0 +1,16 @@
+# YOLOv8-MLD configuration (re-implementation from the paper; the official repo's YAML is not loadable).
+# Architecture (built in research/custom_modules/):
+#   Backbone : YOLOv8 CSP backbone, every C2f replaced by C2f-ML (MLCA attention in each bottleneck)  -> mlca.py
+#   Neck     : ML-BiFPN, learnable normalised fusion weights, top-down + bottom-up, P2<->P3 interaction  -> bifpn.py
+#   Head     : TDADH (shared conv tower, task decomposition, DCNv2 localisation) on P3/P4/P5            -> tdadh.py
+#   Loss     : MPDIoU box loss + DFL + BCE                                                               -> mpdiou.py
+nc: 2
+names: {0: corn, 1: weed}
+scale: n
+scales:            # [depth_multiple, width_multiple, max_channels]  (same as YOLOv8)
+  n: [0.33, 0.25, 1024]
+  s: [0.33, 0.50, 1024]
+base_width: [64, 128, 256, 512, 1024]   # P1..P5 base channels
+base_depth: [3, 6, 6, 3]                # C2f-ML repeats at P2..P5
+neck_depth: 1
+inplace: true
