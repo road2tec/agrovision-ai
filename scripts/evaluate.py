@@ -41,7 +41,7 @@ def fp_fn(model, data_yaml, split, imgsz, conf, iou=0.5):
     """Count TP/FP/FN at a fixed confidence using greedy IoU>=0.5 same-class matching."""
     import yaml
     cfg = yaml.safe_load(Path(data_yaml).read_text(encoding="utf-8"))
-    img_dir = Path(cfg["path"]) / cfg[split]
+    img_dir = Path(cfg.get("path") or Path(data_yaml).resolve().parent) / cfg[split]
     out = {"corn": [0, 0, 0], "weed": [0, 0, 0]}  # tp, fp, fn
     names = {0: "corn", 1: "weed"}
     for f in sorted(img_dir.glob("*.jpg")):

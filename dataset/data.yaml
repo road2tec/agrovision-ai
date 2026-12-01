@@ -1,0 +1,8 @@
+# CornWeed-derived dataset (see dataset_sources.md)
+train: images/train
+val: images/val
+test: images/test
+nc: 2
+names:
+  0: corn
+  1: weed

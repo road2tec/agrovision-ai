@@ -13,11 +13,10 @@ backend/data/
 backend/data_test/
 *.log
 # Training artefacts (reproducible with scripts/train.py)
-runs/
-yolov8n.pt
-models/last.pt
 # Dataset: images/labels are rebuilt by scripts/download_dataset.py + prepare_dataset.py (CC-BY-4.0, ~330 MB)
-dataset/images/
-dataset/labels/
-dataset/data.yaml
 reports/*.pdf
+runs/*/weights/
+runs/smoke*/
+runs/detect/
+runs/eval/
+*.cache
