@@ -6,8 +6,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _load_env_file(path: Path):
+    """Read KEY=VALUE lines from .env. Variables already set in the system environment take precedence."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = (s.strip() for s in line.split("=", 1))
+        value = value.strip("\"'")
+        if value:
+            os.environ.setdefault(key, value)
+
+
+_load_env_file(ROOT / ".env")
+
+
 def _p(env: str, default: Path) -> Path:
-    return Path(os.environ.get(env, str(default))).resolve()
+    p = Path(os.environ.get(env) or default)
+    return (p if p.is_absolute() else ROOT / p).resolve()     # relative paths are relative to the project folder
 
 
 MODEL_PATH = _p("AGRO_MODEL_PATH", ROOT / "models" / "best.pt")
